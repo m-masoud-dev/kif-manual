@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kif Reserve v1.0.0 — دليل استخدام قالب كيف | Merchant User Manual</title>
+  <meta name="description" content="Official bilingual Arabic & English Merchant User Manual for Kif Reserve (كيف) Zid Vitrin Theme — specialty coffee, matcha, royal dates, Sidr honey & luxury gifting." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #100E0C;
+      --surface: #1A1613;
+      --secondary: #221D19;
+      --footer-bg: #0B0908;
+      --primary: #C89B5B;
+      --primary-fg: #120F0C;
+      --accent: #D9B277;
+      --fg: #F4EFE6;
+      --muted: #A99F92;
+      --border: #2E2721;
+      --success: #5CC28A;
+      --radius: 6px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Readex Pro', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+    /* Bilingual toggle */
+    html[data-lang="ar"] .lang-en { display: none !important; }
+    html[data-lang="en"] .lang-ar { display: none !important; }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(16, 14, 12, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--fg);
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #2A2118, #14110E);
+      border: 1px solid var(--primary);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .brand-title { font-weight: 700; font-size: 1.05rem; line-height: 1.2; }
+    .brand-sub { font-size: 0.72rem; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+    @media (max-width: 860px) { .nav-links { display: none; } }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--fg);
+      border-color: rgba(200, 155, 91, 0.45);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--accent); }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 20% 20%, rgba(200,155,91,0.14), transparent 55%),
+                  linear-gradient(155deg, #171310 0%, #100E0C 100%);
+      border: 1px solid rgba(200, 155, 91, 0.35);
+      border-radius: 10px;
+      padding: 40px 34px;
+      margin-bottom: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(200, 155, 91, 0.12);
+      border: 1px solid rgba(200, 155, 91, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .hero h1 {
+      margin: 0 0 12px 0;
+      font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+      line-height: 1.25;
+      font-weight: 700;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      margin: 0 0 22px 0;
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 0.98rem;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .stat {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+    .stat strong { display: block; font-size: 1.2rem; color: var(--accent); }
+    .stat span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Section Headings */
+    .sec-head {
+      margin: 44px 0 18px 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 1.42rem;
+      color: var(--fg);
+    }
+    .sec-head .eyebrow {
+      font-size: 0.74rem;
+      color: var(--primary);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px 0;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+    .card p, .card li { color: #D7CFC4; font-size: 0.9rem; }
+    .card ul, .card ol { margin: 8px 0 0 0; padding-inline-start: 20px; }
+    .card li { margin-bottom: 6px; }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .shot {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .shot:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .shot img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; background: #0B0908; }
+    .shot-cap {
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: var(--fg);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .shot-cap small { color: var(--muted); font-size: 0.74rem; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th {
+      background: #14110E;
+      color: var(--accent);
+      text-align: start;
+      padding: 11px 14px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(46,39,33,0.7);
+      color: #DDD5CA;
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      background: rgba(200, 155, 91, 0.14);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 4px;
+      direction: ltr;
+      display: inline-block;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(200,155,91,0.45);
+      color: var(--accent);
+      background: rgba(200,155,91,0.1);
+      font-weight: 600;
+    }
+    .pill-new {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    /* FAQ Accordion */
+    details.faq {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      padding: 0;
+    }
+    details.faq summary {
+      cursor: pointer;
+      padding: 14px 18px;
+      font-weight: 600;
+      color: var(--fg);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after {
+      content: "+";
+      color: var(--primary);
+      font-size: 1.2rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq .faq-body {
+      padding: 0 18px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(46,39,33,0.6);
+      padding-top: 12px;
+    }
+
+    /* Support Banner */
+    .support-box {
+      margin-top: 40px;
+      background: linear-gradient(135deg, #1E1813, #13100D);
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      padding: 26px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .support-box h3 { margin: 0 0 6px 0; color: var(--accent); font-size: 1.2rem; }
+    .support-box p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    footer {
+      background: var(--footer-bg);
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0,0,0,0.88);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: grid; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <div class="brand-badge serif">K</div>
+        <div>
+          <div class="brand-title">
+            <span class="lang-ar">دليل قالب كيف — Kif Reserve</span>
+            <span class="lang-en">Kif Reserve — User Manual</span>
+          </div>
+          <div class="brand-sub serif">ZID VITRIN · v1.0.0</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Manual navigation">
+        <a href="#quickstart"><span class="lang-ar">البدء السريع</span><span class="lang-en">Quick Start</span></a>
+        <a href="#gallery"><span class="lang-ar">معرض الصور</span><span class="lang-en">Gallery</span></a>
+        <a href="#settings"><span class="lang-ar">الإعدادات</span><span class="lang-en">Settings</span></a>
+        <a href="#sections"><span class="lang-ar">الأقسام (13)</span><span class="lang-en">Sections (13)</span></a>
+        <a href="#media"><span class="lang-ar">المقاسات</span><span class="lang-en">Media Sizes</span></a>
+        <a href="#faq"><span class="lang-ar">الأسئلة الشائعة</span><span class="lang-en">FAQ</span></a>
+      </nav>
+
+      <div class="actions">
+        <button type="button" class="btn btn-outline" id="langToggle" aria-label="Switch language">
+          <span class="lang-ar">English</span>
+          <span class="lang-en">العربية</span>
+        </button>
+        <a class="btn btn-primary" href="./Kif-User-Manual-v1.0.0.pdf" download>
+          <span class="lang-ar">⬇ تحميل الدليل PDF</span>
+          <span class="lang-en">⬇ Download PDF Manual</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="kicker">
+        <span class="lang-ar">الدليل الرسمي للتاجر · متجر ثيمات زد</span>
+        <span class="lang-en">Official Merchant Guide · Zid Theme Store</span>
+      </div>
+      <h1>
+        <span class="lang-ar">دليل إعداد وتخصيص قالب <span>كيف (Kif Reserve)</span></span>
+        <span class="lang-en">Setup &amp; Customization Guide for <span>Kif Reserve</span></span>
+      </h1>
+      <p>
+        <span class="lang-ar">قالب فاخر بهوية ليلية داكنة وذهبية مصمم خصيصاً لمتاجر القهوة المختصة، الماتشا الاحتفالية، التمور الملكية، عسل السدر، وصناديق الإهداء الفاخرة على منصة زد فيترين (Zid Vitrin).</span>
+        <span class="lang-en">A nocturnal obsidian-and-gold luxury Zid Vitrin theme crafted for specialty coffee roasters, ceremonial matcha houses, royal Saudi dates, wild Sidr honey, and executive gifting stores.</span>
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./Kif-User-Manual-v1.0.0.pdf" download>
+          <span class="lang-ar">تحميل نسخة PDF (٦ صفحات ثنائية اللغة)</span>
+          <span class="lang-en">Download Bilingual PDF (6 Pages)</span>
+        </a>
+        <a class="btn btn-outline" href="#quickstart">
+          <span class="lang-ar">ابدأ الإعداد في ٥ دقائق</span>
+          <span class="lang-en">5-Minute Quick Start</span>
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><strong>13</strong><span class="lang-ar">قسماً قابلاً للتخصيص</span><span class="lang-en">Customizable Sections</span></div>
+        <div class="stat"><strong>2</strong><span class="lang-ar">قوالب جاهزة (قهوة + تمور)</span><span class="lang-en">Built-in Presets (Coffee + Gourmet)</span></div>
+        <div class="stat"><strong>16</strong><span class="lang-ar">صفحة متجر متكاملة</span><span class="lang-en">Storefront Templates</span></div>
+        <div class="stat"><strong>RTL + LTR</strong><span class="lang-ar">عربي وإنجليزي بالكامل</span><span class="lang-en">Full Arabic &amp; English</span></div>
+        <div class="stat"><strong>WCAG AA+</strong><span class="lang-ar">تباين معتمد وسريع</span><span class="lang-en">Verified Dark Contrast</span></div>
+      </div>
+    </section>
+
+    <!-- QUICK START -->
+    <div id="quickstart" class="sec-head">
+      <h2>
+        <span class="lang-ar">١. البدء السريع والقوالب الجاهزة (Presets)</span>
+        <span class="lang-en">1. 5-Minute Quick Start &amp; Built-In Presets</span>
+      </h2>
+      <span class="eyebrow">ONBOARDING</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>
+          <span class="lang-ar">خطوات التفعيل في ٥ دقائق</span>
+          <span class="lang-en">5-Minute Launch Steps</span>
+        </h3>
+        <ol>
+          <li>
+            <span class="lang-ar"><strong>تفعيل القالب:</strong> من لوحة تحكم زد انتقل إلى <em>تصميم المتجر ← القوالب</em> وفعّل قالب <strong>كيف (Kif)</strong>.</span>
+            <span class="lang-en"><strong>Activate Theme:</strong> In your Zid Dashboard, open <em>Store Design → Themes</em> and activate <strong>Kif (كيف)</strong>.</span>
+          </li>
+          <li>
+            <span class="lang-ar"><strong>تطبيق التصميم الجاهز:</strong> من <em>محرر الثيم ← القوالب الجاهزة</em> اختر <strong>القهوة المختصة والماتشا</strong> أو <strong>التمور الملكية وعسل السدر</strong> لبناء الرئيسية فوراً.</span>
+            <span class="lang-en"><strong>Apply a Preset:</strong> Open <em>Theme Editor → Presets</em> and select <strong>Default (Coffee &amp; Matcha)</strong> or <strong>Gourmet (Royal Dates &amp; Sidr Honey)</strong>.</span>
+          </li>
+          <li>
+            <span class="lang-ar"><strong>رفع الشعار:</strong> من <em>الرأس ← الشعار</em> و<em>التذييل ← الشعار</em> ارفع شعار المتجر لسطح المكتب والجوال بخلفية شفافة (PNG/SVG).</span>
+            <span class="lang-en"><strong>Upload Logos:</strong> Upload desktop &amp; mobile transparent logos (PNG/SVG) under <em>Header → Logo</em> and <em>Footer → Logo</em>.</span>
+          </li>
+          <li>
+            <span class="lang-ar"><strong>ربط القوائم والتصنيفات:</strong> أنشئ قائمة متجرك من <em>لوحة تحكم زد ← القوائم</em>، ثم اربط منتجاتك وتصنيفاتك داخل أقسام الرئيسية.</span>
+            <span class="lang-en"><strong>Connect Menus &amp; Catalog:</strong> Configure links in <em>Zid Dashboard → Menus</em>, then connect real product collections inside homepage sections.</span>
+          </li>
+          <li>
+            <span class="lang-ar"><strong>تفعيل بيانات الامتثال السعودي:</strong> أضف السجل التجاري والمركز السعودي للأعمال ورابط الشهادة الضريبية من <em>إعدادات المتجر</em> لتظهر تلقائياً في الفوتر.</span>
+            <span class="lang-en"><strong>Enable Compliance Badges:</strong> Add CR, Saudi Business Center ID, and ZATCA VAT certificate URL in <em>Store Settings</em> — Kif displays clickable badges automatically.</span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>
+          <span class="lang-ar">التصميمان الجاهزان المضمّنان</span>
+          <span class="lang-en">Two Complete Storefront Presets</span>
+        </h3>
+        <ul>
+          <li>
+            <span class="lang-ar"><strong>التصميم الافتراضي — كيف ريزيرف (القهوة المختصة والماتشا):</strong> 13 قسماً جاهزاً بالعربية والإنجليزية (الواجهة، الضمانات، التصنيفات، المنتجات، التبويبات، ركن القهوة التفاعلي، الإهداء، القصة، دليل التحضير، المحامص الشريكة، المجلة، العداد التنازلي، ونادي التذوق).</span>
+            <span class="lang-en"><strong>Default — Kif Coffee &amp; Matcha Reserve:</strong> All 13 sections pre-configured in AR &amp; EN (Obsidian <code>#100E0C</code> + Burnished Gold <code>#C89B5B</code>).</span>
+          </li>
+          <li>
+            <span class="lang-ar"><strong>التصميم الذهبي — كيف للتمور الملكية وعسل السدر (Gourmet):</strong> 7 أقسام فاخرة مخصصة لمتاجر التمور والعسل والضيافة السعودية وصناديق رمضان والعيد (ذهبي ملكي <code>#D49B4B</code>).</span>
+            <span class="lang-en"><strong>Gourmet — Royal Dates, Sidr Honey &amp; Gifting:</strong> 7 rich bilingual sections crafted for Saudi dates, wild Sidr honey, and executive hampers (Royal Amber <code>#D49B4B</code>).</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- GALLERY -->
+    <div id="gallery" class="sec-head">
+      <h2>
+        <span class="lang-ar">٢. معرض واجهات القالب (اضغط للتكبير)</span>
+        <span class="lang-en">2. Storefront Preview Gallery (Click to Zoom)</span>
+      </h2>
+      <span class="eyebrow">VISUAL SHOWCASE</span>
+    </div>
+
+    <div class="gallery-grid">
+      <figure class="shot" data-lightbox="./images/01-cover-kif-reserve.png">
+        <img src="./images/01-cover-kif-reserve.png" alt="Kif Reserve Default Preset" loading="lazy" />
+        <figcaption class="shot-cap">
+          <span><span class="lang-ar">التصميم الافتراضي — القهوة والماتشا</span><span class="lang-en">Default Preset — Coffee &amp; Matcha</span></span>
+          <small>AR RTL</small>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-lightbox="./images/05-gallery-gourmet-preset.png">
+        <img src="./images/05-gallery-gourmet-preset.png" alt="Kif Gourmet Preset" loading="lazy" />
+        <figcaption class="shot-cap">
+          <span><span class="lang-ar">تصميم التمور الملكية وعسل السدر</span><span class="lang-en">Gourmet Preset — Dates &amp; Sidr Honey</span></span>
+          <small>Gourmet</small>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-lightbox="./images/02-gallery-home-sections.png">
+        <img src="./images/02-gallery-home-sections.png" alt="Interactive Sections Showcase" loading="lazy" />
+        <figcaption class="shot-cap">
+          <span><span class="lang-ar">الأقسام التفاعلية (ركن القهوة، العداد، المجلة، النادي)</span><span class="lang-en">Interactive Sections (Hotspots, Drop, Journal, Club)</span></span>
+          <small>Sections</small>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-lightbox="./images/03-gallery-catalog-plp.png">
+        <img src="./images/03-gallery-catalog-plp.png" alt="Catalog & Filters Page" loading="lazy" />
+        <figcaption class="shot-cap">
+          <span><span class="lang-ar">صفحة المنتجات والفلاتر المتقدمة</span><span class="lang-en">Catalog Grid &amp; Dark Filters</span></span>
+          <small>PLP</small>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-lightbox="./images/04-gallery-product-pdp.png">
+        <img src="./images/04-gallery-product-pdp.png" alt="Product Detail Page" loading="lazy" />
+        <figcaption class="shot-cap">
+          <span><span class="lang-ar">صفحة تفاصيل المنتج وخيار الإهداء</span><span class="lang-en">Product Detail, Lightbox &amp; Gifting</span></span>
+          <small>PDP</small>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-lightbox="./images/06-gallery-english-ltr.png">
+        <img src="./images/06-gallery-english-ltr.png" alt="English LTR Storefront" loading="lazy" />
+        <figcaption class="shot-cap">
+          <span><span class="lang-ar">الواجهة الإنجليزية الكاملة (LTR)</span><span class="lang-en">Full Native English LTR Mode</span></span>
+          <small>EN LTR</small>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-lightbox="./images/07-gallery-mobile-trio.png">
+        <img src="./images/07-gallery-mobile-trio.png" alt="Mobile UX Showcase" loading="lazy" />
+        <figcaption class="shot-cap">
+          <span><span class="lang-ar">تجربة الجوال وشريط التنقل السفلي</span><span class="lang-en">Mobile-First UX &amp; Sticky Bottom Nav</span></span>
+          <small>Mobile</small>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- GLOBAL SETTINGS -->
+    <div id="settings" class="sec-head">
+      <h2>
+        <span class="lang-ar">٣. الإعدادات العامة والرأس والتذييل</span>
+        <span class="lang-en">3. Global Theme Settings, Header &amp; Footer</span>
+      </h2>
+      <span class="eyebrow">THEME EDITOR</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="lang-ar">مجموعة الإعدادات</span><span class="lang-en">Settings Panel</span></th>
+            <th><span class="lang-ar">الخيارات المتاحة للتاجر</span><span class="lang-en">Merchant Controls</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong><span class="lang-ar">ألوان الثيم والهوية</span><span class="lang-en">Brand Colors &amp; Surfaces</span></strong></td>
+            <td><span class="lang-ar">تخصيص 12 لوناً للثيم (الذهبي الأساسي، الخلفية، البطاقات، النصوص، الحدود، التذييل) واستدارة الحواف من <code>0</code> إلى <code>16px</code>.</span><span class="lang-en">Customize 12 color tokens (primary gold, surfaces, text, borders, footer) and border radius (<code>0–16px</code>, default <code>3px</code>).</span></td>
+          </tr>
+          <tr>
+            <td><strong><span class="lang-ar">الخطوط العربية والإنجليزية</span><span class="lang-en">Typography</span></strong></td>
+            <td><span class="lang-ar">اختيار من 7 خطوط عربية وإنجليزية متناسقة: <code>Readex Pro</code>، <code>IBM Plex Sans Arabic</code>، <code>Tajawal</code>، <code>Cairo</code>، <code>Alexandria</code>، <code>Almarai</code>، <code>Rubik</code>.</span><span class="lang-en">Choose from 7 curated bilingual Google Fonts: <code>Readex Pro</code> (default), <code>IBM Plex Sans Arabic</code>, <code>Tajawal</code>, <code>Cairo</code>, <code>Alexandria</code>, <code>Almarai</code>, or <code>Rubik</code>.</span></td>
+          </tr>
+          <tr>
+            <td><strong><span class="lang-ar">بطاقة المنتج</span><span class="lang-en">Product Card</span></strong></td>
+            <td><span class="lang-ar">التحكم بعدد الأعمدة (3 أو 4 لسطح المكتب، 1 أو 2 للجوال)، نسبة الصور (4:5 أو 1:1)، إظهار العبوة كاملة بدون قص، وإظهار اسم العلامة/المصدر.</span><span class="lang-en">Desktop columns (3/4), mobile columns (1/2), image aspect ratio (<code>4:5</code> portrait or <code>1:1</code> square), full packshot padding, and brand micro-label.</span></td>
+          </tr>
+          <tr>
+            <td><strong><span class="lang-ar">السلة والتنقل والإهداء</span><span class="lang-en">Cart UX &amp; Gifting</span></strong></td>
+            <td><span class="lang-ar">تفعيل السلة الجانبية السريعة (Mini-Cart Drawer)، شريط التنقل السفلي للجوال، وخيارات الإهداء (في السلة، صفحة المنتج، وتنبيه الإضافة للسلة).</span><span class="lang-en">Toggle Slide-Out Mini-Cart Drawer, Sticky Mobile Bottom Bar, and Zid Gift Order widgets (Cart page, Product page, Add-to-Cart popup).</span></td>
+          </tr>
+          <tr>
+            <td><strong><span class="lang-ar">الرأس وشريط الإعلانات</span><span class="lang-en">Header &amp; Announcement Bar</span></strong></td>
+            <td><span class="lang-ar">شريط إعلانات برسائل متعددة وتمرير متحرك (Marquee) قابل لضبط السرعة، بحث فوري مباشر، رابط مميز لمجموعة النخبة، ووسم فرعي اختياري للشعار.</span><span class="lang-en">Multi-message announcement bar with optional Marquee animation &amp; speed control, predictive search, highlighted Reserve CTA link, and brand sub-mark.</span></td>
+          </tr>
+          <tr>
+            <td><strong><span class="lang-ar">التذييل والامتثال السعودي</span><span class="lang-en">Footer &amp; Saudi Compliance</span></strong></td>
+            <td><span class="lang-ar">قوائم روابط قابلة للطي تلقائياً على الجوال (أكورديون بارتفاع 44px)، زر واتساب عائم، وشهادة ضريبة القيمة المضافة (ZATCA) القابلة للنقر مع المركز السعودي للأعمال والسجل التجاري.</span><span class="lang-en">Mobile collapsible accordion link columns (<code>44px</code> tap targets), floating WhatsApp concierge button, clickable ZATCA VAT certificate badge, Saudi Business Center, CR, and payment/shipping icons.</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ALL 13 SECTIONS -->
+    <div id="sections" class="sec-head">
+      <h2>
+        <span class="lang-ar">٤. دليل أقسام الصفحة الرئيسية (١٣ قسماً)</span>
+        <span class="lang-en">4. All 13 Customizable Homepage Sections</span>
+      </h2>
+      <span class="eyebrow">SECTION REFERENCE</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th><span class="lang-ar">اسم القسم</span><span class="lang-en">Section Name</span></th>
+            <th><span class="lang-ar">النوع</span><span class="lang-en">Type</span></th>
+            <th><span class="lang-ar">أهم الإعدادات والمميزات</span><span class="lang-en">Key Merchant Controls</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><strong><span class="lang-ar">الواجهة الرئيسية الفاخرة</span><span class="lang-en">Nocturnal Reserve Hero</span></strong><br><code>hero-reserve</code></td><td><span class="pill">hero</span></td><td><span class="lang-ar">صورة لسطح المكتب + صورة مخصصة للجوال (<code>&lt;picture&gt;</code>)، عنوان ذهبي، زرّان، بطاقة تقييم المحصول الجانبية، وخيار <strong>شرائح متعددة (Carousel)</strong> مع تشغيل تلقائي.</span><span class="lang-en">Desktop + optional Mobile image art direction, gold-accent headline, 2 CTAs, optional sensory score card, H1 SEO guard, and optional Multi-Slide Embla carousel + autoplay.</span></td></tr>
+          <tr><td>2</td><td><strong><span class="lang-ar">شريط ضمانات الجودة والحرفية</span><span class="lang-en">Craft &amp; Delivery Guarantees</span></strong><br><code>craft-guarantees</code></td><td><span class="pill">feature</span></td><td><span class="lang-ar">شريط رباعي لعرض مزايا المتجر (تحميص يومي، توصيل مبرد، فحص مخبري، تقسيط بدون فوائد).</span><span class="lang-en">4-column trust pillar bar highlighting daily roasting, chilled delivery, lab purity, or installment options.</span></td></tr>
+          <tr><td>3</td><td><strong><span class="lang-ar">تصنيفات المحاصيل والأقسام</span><span class="lang-en">Reserve Collections Strip</span></strong><br><code>roast-categories</code></td><td><span class="pill">categories</span></td><td><span class="lang-ar">بطاقات تصنيفات مخصصة بالصور والروابط، مع سحب تلقائي لتصنيفات متجرك في زد عند تركها فارغة.</span><span class="lang-en">Custom category mosaic cards with automatic fallback to live Zid store categories when empty.</span></td></tr>
+          <tr><td>4</td><td><strong><span class="lang-ar">مجموعة منتجات مختارة</span><span class="lang-en">Curated Product Collection</span></strong><br><code>product-collection</code></td><td><span class="pill">products</span></td><td><span class="lang-ar">عرض منتجات أي تصنيف أو مجموعة مع معاينة سريعة، إضافة للسلة، عدّاد كمية، مفضلة، وإشعار عند التوفر.</span><span class="lang-en">Category/collection product grid with Quick View, Add to Cart, quantity stepper, Wishlist, badges, and OOS Notify Me.</span></td></tr>
+          <tr><td>5</td><td><strong><span class="lang-ar">مختارات المحمصة (تبويبات)</span><span class="lang-en">Tabbed Product Collections</span></strong><br><code>tasting-room-tabs</code></td><td><span class="pill">products</span></td><td><span class="lang-ar">تبويبات متعددة للتبديل الفوري بين المجموعات (فلتر، إسبريسو، ماتشا، هدايا) بدون إعادة تحميل الصفحة.</span><span class="lang-en">Interactive multi-tab product switcher with instant switching and configurable product count per tab.</span></td></tr>
+          <tr><td>6</td><td><strong><span class="lang-ar">دليل التحضير والتقديم التفاعلي</span><span class="lang-en">Interactive Brew &amp; Serving Guide</span></strong><br><code>brew-guide</code></td><td><span class="pill">feature</span></td><td><span class="lang-ar">وصفات تحضير تفاعلية (V60، إسبريسو، ماتشا، قهوة سعودية) مع الحرارة والجرعة والنسبة.</span><span class="lang-en">Interactive recipe cards displaying brew ratio, water temperature, grind size, and time metrics.</span></td></tr>
+          <tr><td>7</td><td><strong><span class="lang-ar">تسوّق ركن القهوة (نقاط تفاعلية)</span><span class="lang-en">Shoppable Coffee Bar</span></strong><br><code>shoppable-bar</code></td><td><span class="pill pill-new">gallery · new</span></td><td><span class="lang-ar">ارفع صورة مشهد وحدد حتى <strong>6 منتجات</strong> مع إحداثيات النقاط الذهبية (<code>X%</code>، <code>Y%</code>) لتفتح بطاقة المنتج عند النقر، وشريط تمرير أفقي أنيق على الجوال.</span><span class="lang-en">Upload a lifestyle scene, pick up to 6 products, and place gold hotspot pins (<code>X%</code>, <code>Y%</code>). Desktop opens interactive product popovers; mobile shows a swipeable product rail.</span></td></tr>
+          <tr><td>8</td><td><strong><span class="lang-ar">صناديق الإهداء وبوكسات التذوق</span><span class="lang-en">Luxury Gift &amp; Tasting Boxes</span></strong><br><code>gift-collection</code></td><td><span class="pill">call-to-action</span></td><td><span class="lang-ar">قسم تحريري مقسّم لعرض صناديق الإهداء والشركات مع 3 مؤشرات بارزة وزر إجراء.</span><span class="lang-en">Editorial gifting showcase with photography, description, CTA button, and 3 bold highlight metrics.</span></td></tr>
+          <tr><td>9</td><td><strong><span class="lang-ar">قصة المحمصة والحرفية</span><span class="lang-en">Origin &amp; Craft Story</span></strong><br><code>origin-story</code></td><td><span class="pill">feature</span></td><td><span class="lang-ar">سرد قصة علامتك التجارية ومصدر محاصيلك مع صورة تحريرية و3 أرقام رئيسية.</span><span class="lang-en">Brand storytelling band with editorial photo, caption/edition tag, narrative copy, and 3 KPIs.</span></td></tr>
+          <tr><td>10</td><td><strong><span class="lang-ar">العلامات والمحامص الشريكة</span><span class="lang-en">Featured Brands &amp; Roasters</span></strong><br><code>featured-roasters</code></td><td><span class="pill pill-new">partners · new</span></td><td><span class="lang-ar">شبكة لعرض العلامات التجارية وأدوات التحضير الشريكة بشعارات مرفوعة أو بطاقات نصية أنيقة.</span><span class="lang-en">Partner roasters &amp; equipment showcase supporting uploaded logos or crisp monochrome typographic cards.</span></td></tr>
+          <tr><td>11</td><td><strong><span class="lang-ar">مجلة كيف ومقالات القهوة</span><span class="lang-en">Reserve Journal &amp; Articles</span></strong><br><code>coffee-journal</code></td><td><span class="pill pill-new">gallery · new</span></td><td><span class="lang-ar">3 بطاقات مقالات وأدلة تحضير بوسم التصنيف ووقت القراءة وروابط مباشرة لمدونة زد.</span><span class="lang-en">3-column editorial article cards with tags, reading time pills, excerpts, and links to Zid Blog posts.</span></td></tr>
+          <tr><td>12</td><td><strong><span class="lang-ar">إصدار موسمي مع عداد تنازلي</span><span class="lang-en">Limited Harvest Drop</span></strong><br><code>harvest-drop</code></td><td><span class="pill">countdown</span></td><td><span class="lang-ar">عداد تنازلي حي (<code>YYYY-MM-DD</code>) للمحاصيل النادرة وعروض رمضان والأعياد مع منتجات الإصدار.</span><span class="lang-en">Live ticking countdown drop (<code>YYYY-MM-DD</code>) paired with featured limited-release products.</span></td></tr>
+          <tr><td>13</td><td><strong><span class="lang-ar">نادي التذوق الخاص</span><span class="lang-en">Private Tasting Club CTA</span></strong><br><code>tasting-club</code></td><td><span class="pill pill-new">cta · upgraded</span></td><td><span class="lang-ar">بطاقات مزايا العضوية + اختيار إجراء الزر الأساسي: <strong>فتح نافذة تسجيل الدخول</strong> (<code>account_login</code>) أو رابط مخصص.</span><span class="lang-en">Optional club perk chips plus Primary Button Action Mode: trigger Zid's native customer login modal (<code>account_login</code>) or custom URL.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- MEDIA SIZES -->
+    <div id="media" class="sec-head">
+      <h2>
+        <span class="lang-ar">٥. المقاسات الموصى بها للصور</span>
+        <span class="lang-en">5. Recommended Image Dimensions</span>
+      </h2>
+      <span class="eyebrow">PERFORMANCE &amp; RETINA</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="lang-ar">موضع الصورة</span><span class="lang-en">Image Slot</span></th>
+            <th><span class="lang-ar">المقاس المثالي</span><span class="lang-en">Recommended Size</span></th>
+            <th><span class="lang-ar">النسبة</span><span class="lang-en">Ratio</span></th>
+            <th><span class="lang-ar">ملاحظة</span><span class="lang-en">Best Practice</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong><span class="lang-ar">الواجهة الرئيسية (سطح المكتب)</span><span class="lang-en">Hero Background (Desktop)</span></strong></td><td><code>1920 × 1080 px</code></td><td>16:9</td><td><span class="lang-ar">JPG/WebP بحجم أقل من 250KB.</span><span class="lang-en">JPG/WebP under 250 KB for fast LCP.</span></td></tr>
+          <tr><td><strong><span class="lang-ar">الواجهة الرئيسية (الجوال)</span><span class="lang-en">Hero Background (Mobile)</span></strong></td><td><code>900 × 1200 px</code></td><td>3:4</td><td><span class="lang-ar">صورة طولية اختيارية عبر حقل صورة الجوال.</span><span class="lang-en">Optional vertical crop in Mobile Hero Image field.</span></td></tr>
+          <tr><td><strong><span class="lang-ar">صور المنتجات</span><span class="lang-en">Product Packshots</span></strong></td><td><code>1000 × 1250 px</code></td><td>4:5 / 1:1</td><td><span class="lang-ar">فعّل خيار عدم قص العبوة للعبوات الطويلة.</span><span class="lang-en">Enable Packshot Padding for tall bags/bottles.</span></td></tr>
+          <tr><td><strong><span class="lang-ar">مشهد ركن القهوة التفاعلي</span><span class="lang-en">Shoppable Bar Scene</span></strong></td><td><code>1600 × 900 px</code></td><td>16:9</td><td><span class="lang-ar">مشهد عريض بمسافات واضحة بين العناصر.</span><span class="lang-en">Wide scene with clear spacing between 3–6 items.</span></td></tr>
+          <tr><td><strong><span class="lang-ar">الشعارات (الرأس والتذييل)</span><span class="lang-en">Header &amp; Footer Logos</span></strong></td><td><code>320 × 96 px</code></td><td>Horizontal</td><td><span class="lang-ar">SVG أو PNG شفاف بلون فاتح/ذهبي على الخلفية الداكنة.</span><span class="lang-en">Transparent SVG/PNG in cream, white, or gold ink.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FAQ -->
+    <div id="faq" class="sec-head">
+      <h2>
+        <span class="lang-ar">٦. الأسئلة الشائعة وحلول سريعة</span>
+        <span class="lang-en">6. Troubleshooting &amp; Merchant FAQ</span>
+      </h2>
+      <span class="eyebrow">QUICK HELP</span>
+    </div>
+
+    <details class="faq" open>
+      <summary>
+        <span class="lang-ar">كيف أضبط مواضع النقاط الذهبية في قسم «تسوّق ركن القهوة»؟</span>
+        <span class="lang-en">How do I align gold hotspot pins in the Shoppable Coffee Bar?</span>
+      </summary>
+      <div class="faq-body">
+        <span class="lang-ar">يتم ربط النقاط بالمنتجات بنفس الترتيب (النقطة الأولى للمنتج الأول، الثانية للثاني، وهكذا). عدّل قيمة <code>X%</code> (من اليسار إلى اليمين) و<code>Y%</code> (من الأعلى إلى الأسفل) مباشرة في محرر الثيم حتى تستقر كل نقطة فوق منتجها.</span>
+        <span class="lang-en">Hotspots map 1-to-1 with your selected products in exact order (Pin #1 → Product #1). Adjust <code>X%</code> (left→right) and <code>Y%</code> (top→bottom) live in the Theme Editor until each gold dot sits directly over its item.</span>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>
+        <span class="lang-ar">كيف أجعل شعار الشهادة الضريبية (ZATCA) قابلاً للنقر في الفوتر؟</span>
+        <span class="lang-en">How do I make the ZATCA VAT certificate badge clickable in the footer?</span>
+      </summary>
+      <div class="faq-body">
+        <span class="lang-ar">انتقل إلى <em>لوحة تحكم زد ← إعدادات المتجر ← إعدادات الضرائب</em> وأضف رابط شهادة التسجيل الضريبي، وسيقوم قالب كيف تلقائياً بتحويل شعار الضريبة إلى رابط تحقق يُفتح في تبويب جديد.</span>
+        <span class="lang-en">In <em>Zid Dashboard → Store Settings → Tax Settings</em>, add your ZATCA tax registration certificate URL/file. Kif automatically wraps the VAT badge in a verified external link.</span>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>
+        <span class="lang-ar">كيف أحوّل الواجهة الرئيسية إلى سلايدر متعدد الشرائح؟</span>
+        <span class="lang-en">How do I switch the Hero into a multi-slide carousel?</span>
+      </summary>
+      <div class="faq-body">
+        <span class="lang-ar">افتح إعدادات قسم <strong>الواجهة الرئيسية الفاخرة</strong> وأضف شريحة أو أكثر داخل قائمة <em>شرائح إضافية (Multi-Slide Carousel)</em>، ثم فعّل خيار <em>التشغيل التلقائي</em> إذا رغبت بذلك. عند ترك القائمة فارغة يعمل الهيرو الفردي السريع تلقائياً.</span>
+        <span class="lang-en">Open <strong>Nocturnal Reserve Hero</strong> and add 1 or more entries to the <em>Multi-Slide Carousel</em> list, then toggle <em>Autoplay</em> if desired. Leaving the list empty keeps the ultra-fast single hero mode.</span>
+      </div>
+    </details>
+
+    <details class="faq">
+      <summary>
+        <span class="lang-ar">لماذا لا يظهر خيار الإهداء أو لماذا يظهر العداد التنازلي أصفاراً؟</span>
+        <span class="lang-en">Why is Gifting hidden or why does the Countdown show 00?</span>
+      </summary>
+      <div class="faq-body">
+        <span class="lang-ar"><strong>للإهداء:</strong> تأكد من تفعيل خدمة الإهداء في <em>إعدادات متجر زد ← الدفع</em> ثم فعّل خيارات الإهداء في <em>إعدادات الثيم العامة ← الإهداء</em>. <strong>للعداد التنازلي:</strong> تأكد من كتابة تاريخ مستقبلي بصيغة <code>YYYY-MM-DD</code>.</span>
+        <span class="lang-en"><strong>Gifting:</strong> Enable Gift Orders under <em>Zid Store Settings → Checkout</em>, then turn on the 3 toggles under <em>Theme Editor → General → Gifting</em>. <strong>Countdown:</strong> Ensure <em>End Date</em> is a future date in <code>YYYY-MM-DD</code> format.</span>
+      </div>
+    </details>
+
+    <!-- SUPPORT -->
+    <section class="support-box">
+      <div>
+        <h3>
+          <span class="lang-ar">الدعم الفني وتخصيص المتاجر — MAS Studio</span>
+          <span class="lang-en">Technical Support &amp; Store Setup — MAS Studio</span>
+        </h3>
+        <p>
+          <span class="lang-ar">نحن هنا لمساعدتك في إعداد متجرك وتخصيص قالب كيف على منصة زد.</span>
+          <span class="lang-en">Need help launching or customizing Kif Reserve on your Zid store? Reach out directly:</span>
+        </p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-outline" href="mailto:m.masoud.dev@gmail.com">✉ m.masoud.dev@gmail.com</a>
+        <a class="btn btn-primary" href="https://wa.me/201017930846" target="_blank" rel="noopener noreferrer">
+          <span class="lang-ar">واتساب الدعم الفني</span>
+          <span class="lang-en">WhatsApp Support</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="lang-ar">© 2026 MAS Studio · قالب كيف (Kif Reserve v1.0.0) لمنصة زد فيترين</span>
+    <span class="lang-en">© 2026 MAS Studio · Kif Reserve Theme (v1.0.0) for Zid Vitrin</span>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <script>
+    const html = document.documentElement;
+    const toggle = document.getElementById('langToggle');
+    toggle.addEventListener('click', () => {
+      const next = html.getAttribute('data-lang') === 'ar' ? 'en' : 'ar';
+      html.setAttribute('data-lang', next);
+      html.setAttribute('lang', next);
+      html.setAttribute('dir', next === 'ar' ? 'rtl' : 'ltr');
+    });
+
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('[data-lightbox]').forEach(el => {
+      el.addEventListener('click', () => {
+        lbImg.src = el.getAttribute('data-lightbox');
+        lbImg.alt = el.querySelector('img')?.alt || '';
+        lb.classList.add('open');
+      });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+  </script>
+</body>
+</html>
